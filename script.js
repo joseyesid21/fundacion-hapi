@@ -99,3 +99,22 @@ function handleSubmit(e) {
 
   return false;
 }
+
+// Lightbox de galería (solo en páginas con #gallery)
+const gallery = document.getElementById('gallery');
+const lightbox = document.getElementById('lightbox');
+if (gallery && lightbox) {
+  const lbImg = document.getElementById('lightboxImg');
+  const close = () => { lightbox.hidden = true; document.body.style.overflow = ''; };
+  gallery.addEventListener('click', (e) => {
+    if (e.target.tagName === 'IMG') {
+      lbImg.src = e.target.src;
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+  });
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target.classList.contains('lightbox-close')) close();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+}
