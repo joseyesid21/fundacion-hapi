@@ -67,18 +67,21 @@ h3 { font-size: 1.25rem; }
 .wa-icon { font-size: 1.1rem; }
 
 /* ===== Proyectos ===== */
-.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-.project-card { display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid rgba(28,58,94,0.06); transition: transform .2s ease, box-shadow .2s ease; color: inherit; }
+.projects-grid { display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; }
+.project-card { display: flex; flex-direction: row; width: 100%; max-width: 760px; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid rgba(28,58,94,0.06); transition: transform .2s ease, box-shadow .2s ease; color: inherit; }
 .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-.project-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream-alt); }
-.project-img img { width: 100%; height: 100%; object-fit: cover; }
-.project-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.project-img { flex: 0 0 42%; background: var(--cream-alt); display: grid; place-items: center; padding: 16px; }
+.project-img img { max-width: 100%; max-height: 300px; object-fit: contain; border-radius: var(--radius-sm); }
+.project-body { flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
 .project-tag { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
-.project-body h3 { color: var(--navy); }
+.project-body h3 { color: var(--navy); font-size: 1.5rem; }
 .project-body p { color: var(--muted); font-size: 0.95rem; }
-.project-link { color: var(--gold); font-weight: 600; margin-top: 4px; }
-@media (max-width: 900px) { .projects-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 640px) { .projects-grid { grid-template-columns: 1fr; } }
+.project-link { color: var(--gold); font-weight: 600; margin-top: 6px; }
+@media (max-width: 640px) {
+  .project-card { flex-direction: column; max-width: 420px; }
+  .project-img { flex: none; padding: 20px; }
+  .project-img img { max-height: 360px; }
+}
 
 /* ===== Página de proyecto ===== */
 .project-hero { max-width: 900px; margin: 0 auto; }
