@@ -336,3 +336,9 @@ h3 { font-size: 1.25rem; }
   .mv-grid, .lines-grid, .metrics, .testimonials, .participate-grid, .allies-grid { grid-template-columns: 1fr; }
   .hero-badges { gap: 22px; }
 }
+
+/* Proyecto: video */
+.pj-video { margin-top: 52px; text-align: center; }
+.pj-video-sub { color: var(--muted); margin: -10px 0 22px; }
+.pj-video-frame { background: var(--navy-deep); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
+.pj-video-frame video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); background: #000; }
